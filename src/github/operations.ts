@@ -1,6 +1,9 @@
 import { crearClienteGitHub } from "./client.js";
 import type { z } from "zod";
 import { crearIssueSchema, listarIssuesSchema} from "../schemas/issues.js";
+import { Buffer } from "node:buffer";
+import { crearCommitSchema } from "../schemas/commits.js";
+
 
 export async function listarRepositorios() {
   const cliente = crearClienteGitHub();
@@ -79,4 +82,60 @@ export async function listarIssues(
       descripcion: issue.body,
       url: issue.html_url,
     }));
+}
+
+export async function crearCommit(
+  datos: z.infer<typeof crearCommitSchema>
+) {
+  const cliente = crearClienteGitHub();
+
+  const repositorio = await cliente.repos.get({
+    owner: datos.owner,
+    repo: datos.repo,
+  });
+
+  const rama = repositorio.data.default_branch;
+  let sha: string | undefined;
+
+  try {
+    const archivo = await cliente.repos.getContent({
+      owner: datos.owner,
+      repo: datos.repo,
+      path: datos.path,
+      ref: rama,
+    });
+
+    if (Array.isArray(archivo.data) || archivo.data.type !== "file") {
+      throw new Error("La ruta debe corresponder a un archivo.");
+    }
+
+    sha = archivo.data.sha;
+  } catch (error) {
+    const archivoNoEncontrado =
+      error !== null &&
+      typeof error === "object" &&
+      "status" in error &&
+      error.status === 404;
+
+    if (!archivoNoEncontrado) {
+      throw error;
+    }
+  }
+
+  const respuesta = await cliente.repos.createOrUpdateFileContents({
+    owner: datos.owner,
+    repo: datos.repo,
+    path: datos.path,
+    branch: rama,
+    message: datos.message,
+    content: Buffer.from(datos.content, "utf8").toString("base64"),
+    sha,
+  });
+
+  return {
+    archivo: datos.path,
+    rama,
+    sha: respuesta.data.commit.sha,
+    url: respuesta.data.commit.html_url,
+  };
 }

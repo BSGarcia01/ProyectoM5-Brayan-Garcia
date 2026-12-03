@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { registrarHerramientasRepositorios } from "./tools/repositorios.js";
 import { registrarHerramientasIssues } from "./tools/issues.js";
-
+import { registrarHerramientasCommits } from "./tools/commits.js";
 
 function crearServidor() {
   const servidor = new McpServer({
@@ -11,6 +11,7 @@ function crearServidor() {
   });
   registrarHerramientasRepositorios(servidor);
   registrarHerramientasIssues(servidor);
+  registrarHerramientasCommits(servidor);
   return servidor;
 }
 
