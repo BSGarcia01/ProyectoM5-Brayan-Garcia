@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { crearCommit } from "../github/operations.js";
 import { crearCommitSchema } from "../schemas/commits.js";
+import { responderError } from "../errors/respuesta.js";
 
 export function registrarHerramientasCommits(servidor: McpServer) {
   servidor.registerTool(
@@ -27,17 +28,9 @@ export function registrarHerramientasCommits(servidor: McpServer) {
             },
           ],
         };
-      } catch {
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "No se pudo guardar el archivo. Revisa el repositorio, la ruta, los permisos y si hubo cambios simultáneos.",
-            },
-          ],
-        };
-      }
+        } catch (error) {
+        return responderError(error, `${datos.owner}/${datos.repo}`);
+        }
     }
   );
 }

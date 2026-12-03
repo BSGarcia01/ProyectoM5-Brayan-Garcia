@@ -1,9 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { crearIssue, listarIssues } from "../github/operations.js";
-import {
-  crearIssueSchema,
-  listarIssuesSchema,
-} from "../schemas/issues.js";
+import {crearIssueSchema,listarIssuesSchema,} from "../schemas/issues.js";
+import { responderError } from "../errors/respuesta.js";
 
 export function registrarHerramientasIssues(servidor: McpServer) {
   servidor.registerTool(
@@ -29,17 +27,9 @@ export function registrarHerramientasIssues(servidor: McpServer) {
             },
           ],
         };
-      } catch {
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "No se pudo crear el issue. Revisa el repositorio, los permisos del token y la conexión.",
-            },
-          ],
-        };
-      }
+        } catch (error) {
+        return responderError(error, `${datos.owner}/${datos.repo}`);
+        }
     }
   );
 
@@ -65,17 +55,9 @@ export function registrarHerramientasIssues(servidor: McpServer) {
             },
           ],
         };
-      } catch {
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "No se pudieron listar los issues. Revisa el repositorio, los permisos del token y la conexión.",
-            },
-          ],
-        };
-      }
+        } catch (error) {
+        return responderError(error, `${datos.owner}/${datos.repo}`);
+        }
     }
   );
 }

@@ -1,10 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import {
-  crearRepositorio,
-  listarRepositorios,
-} from "../github/operations.js";
+import {crearRepositorio, listarRepositorios,} from "../github/operations.js";
 import { crearRepositorioSchema } from "../schemas/repositorio.js";
+import { responderError } from "../errors/respuesta.js";
 
 export function registrarHerramientasRepositorios(servidor: McpServer) {
   servidor.registerTool(
@@ -29,17 +27,9 @@ export function registrarHerramientasRepositorios(servidor: McpServer) {
             },
           ],
         };
-      } catch {
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "No se pudieron listar los repositorios. Revisa el token, sus permisos y la conexión.",
-            },
-          ],
-        };
-      }
+        } catch (error) {
+        return responderError(error);
+        }
     }
   );
 
@@ -66,17 +56,9 @@ export function registrarHerramientasRepositorios(servidor: McpServer) {
             },
           ],
         };
-      } catch {
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "No se pudo crear el repositorio. Revisa si el nombre ya existe, los permisos del token y la conexión.",
-            },
-          ],
-        };
-      }
+        } catch (error) {
+        return responderError(error);
+        }
     }
   );
 }
