@@ -16,7 +16,7 @@ Antigravity interpreta la solicitud mediante su modelo de IA, invoca la herramie
 - Se comprobó la creación de repositorios e issues y su posterior consulta.
 - Se comprobó la creación y la actualización de un archivo mediante `create_commit` en Inspector. Desde Antigravity también se creó un archivo mediante esta herramienta.
 - Se comprobó el mensaje de error al consultar un repositorio inexistente.
-- Pasaron 17 pruebas unitarias en cinco archivos.
+- `test/client.test.ts`, Token ausente clasificado como AuthenticationError y construcción del cliente con throttling y callbacks.
 - `npm run build` y `npm run typecheck` terminaron sin errores.
 
 La demostración se ejecuta localmente. Antigravity inicia el servidor como un proceso y se comunica mediante `stdio`.

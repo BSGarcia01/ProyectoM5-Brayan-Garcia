@@ -44,10 +44,10 @@ export function crearClienteGitHub() {
   const token = process.env.GITHUB_TOKEN?.trim();
 
   if (!token) {
-    throw new Error("Falta configurar GITHUB_TOKEN.");
+    throw new AuthenticationError("Falta configurar GITHUB_TOKEN.");
   }
 
-  return new Octokit({
+  return new OctokitConLimites({
     auth: token,
     throttle: {
       onRateLimit: decidirReintento,
