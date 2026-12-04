@@ -16,7 +16,7 @@ Antigravity interpreta la solicitud mediante su modelo de IA, invoca la herramie
 - Se comprobó la creación de repositorios e issues y su posterior consulta.
 - Se comprobó la creación y la actualización de un archivo mediante `create_commit` en Inspector. Desde Antigravity también se creó un archivo mediante esta herramienta.
 - Se comprobó el mensaje de error al consultar un repositorio inexistente.
-- `test/client.test.ts`, Token ausente clasificado como AuthenticationError y construcción del cliente con throttling y callbacks.
+- Pasaron 19 pruebas unitarias en seis archivos.
 - `npm run build` y `npm run typecheck` terminaron sin errores.
 
 La demostración se ejecuta localmente. Antigravity inicia el servidor como un proceso y se comunica mediante `stdio`.
@@ -280,6 +280,7 @@ npm run build
 | `test/operations.test.ts` | 3 | Transformación de repositorios, creación pública y propagación de HTTP 401. |
 | `test/commits.test.ts` | 3 | Creación de archivo, actualización con SHA y rechazo de una carpeta. |
 | `test/reintentos.test.ts` | 3 | Primer reintento permitido, espera larga y límite de reintentos. |
+| `test/client.test.ts` | 2 | Token ausente clasificado como AuthenticationError y construcción del cliente con throttling y callbacks. |
 
 Las operaciones usan `vi.mock` para sustituir el cliente de Octokit. Cada prueba controla las respuestas con `mockResolvedValue` o `mockRejectedValue`. Las pruebas de decisiones de reintento comprueban nuestra política; la espera efectiva del complemento se delega a Octokit.
 
@@ -322,7 +323,7 @@ Las decisiones que se pueden defender incluyen la separación entre cliente, ope
 - `create_commit` trabaja con texto y con la rama predeterminada. Al actualizar requiere el SHA leído y puede recibir un conflicto si hubo cambios concurrentes.
 - La validación local comprueba estructura y reglas definidas. GitHub determina además disponibilidad de nombres, permisos, ramas protegidas y otras restricciones del repositorio.
 - El reconocimiento de fallos de red actual cubre un patrón de `TypeError`. Otros errores de transporte pueden recibir el mensaje general.
-- Los 17 tests cubren casos seleccionados. Quedan posibles ampliaciones como probar todas las formas de errores de transporte y la integración del complemento de límites con respuestas HTTP simuladas.
+- Los 19 tests cubren casos seleccionados. Quedan posibles ampliaciones como probar todas las formas de errores de transporte y la integración del complemento de límites con respuestas HTTP simuladas.
 - El servidor depende del equipo local, la conectividad y la vigencia del token.
 
 ## Uso de IA durante el desarrollo
